@@ -4,22 +4,22 @@ class Housegate < Formula
   license "Apache-2.0"
 
   if OS.mac? && Hardware::CPU.arm?
-    url "https://github.com/housegate/housegate/releases/download/v0.33.0/housegate-v0.33.0-darwin-arm64"
-    sha256 "4cb575fcc5c1446271b736595dcfc013b90f99c4d32d438084fe454a945f69ff"
+    url "https://github.com/housegate/housegate/releases/download/v0.34.0/housegate-v0.34.0-darwin-arm64"
+    sha256 "603061bdefc900744046235b983397f008dabfdb13342a7e49108c59d368c393"
   elsif OS.linux? && Hardware::CPU.intel?
-    url "https://github.com/housegate/housegate/releases/download/v0.33.0/housegate-v0.33.0-linux-amd64"
-    sha256 "b0c11bd246ec0071f41d2690ea535f429fa1281e126569dd1846b13625467546"
+    url "https://github.com/housegate/housegate/releases/download/v0.34.0/housegate-v0.34.0-linux-amd64"
+    sha256 "615986c44c864774b0debb38014e06de957f70425a5b75ecd672354f3e1f9bdf"
   end
 
   def install
     if OS.mac?
-      bin.install "housegate-v0.33.0-darwin-arm64" => "housegate"
+      bin.install "housegate-v0.34.0-darwin-arm64" => "housegate"
     else
-      bin.install "housegate-v0.33.0-linux-amd64" => "housegate"
+      bin.install "housegate-v0.34.0-linux-amd64" => "housegate"
     end
   end
 
   test do
-    assert_match "housegate v0.33.0", shell_output("#{bin}/housegate --version")
+    assert_match "housegate v0.34.0", shell_output("#{bin}/housegate --version")
   end
 end
